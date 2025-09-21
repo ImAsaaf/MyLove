@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pra você, meu amor 💖</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+<style>
+:root{
+  --pink-50:#fff1f7;--pink-100:#ffd9ea;--pink-200:#ffc2dd;--pink-300:#ffa3cb;--pink-400:#ff7bb1;
+  --rose-600:#e0528d;--text:#5b314a;--bg:linear-gradient(135deg,var(--pink-50),#ffe6f2 40%,#ffe9f7 100%);
+  --shadow:0 10px 30px rgba(255,81,152,.18);--radius:22px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Quicksand',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+.app{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative}
+.card{width:min(1200px,94vw);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,4vw,32px);position:relative;overflow:hidden}
+.header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.title{font-family:'Sacramento',cursive;font-size:clamp(32px,6vw,56px);line-height:1;color:var(--rose-600);text-shadow:0 1px 0 #fff,0 6px 12px rgba(224,82,141,.15)}
+
+/* grid 2x2 */
+.grid{display:grid;gap:clamp(12px,2vw,18px);grid-template-columns:1fr}
+@media (min-width: 920px){ .grid{grid-template-columns: 1fr 1fr;} }
+
+/* ENVELOPE */
+.envelope-wrap{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(12px,2.8vw,16px);
+  display:grid;place-items:center;align-content:center;min-height:320px}
+.envelope{width:100%;aspect-ratio:4/3;position:relative;cursor:pointer}
+.env-body{position:absolute;inset:0;background:var(--pink-100);border-radius:12px;box-shadow:var(--shadow)}
+.env-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 60%);background:var(--pink-300);transform-origin:top;transition:transform .9s cubic-bezier(.2,.9,.2,1);border-top-left-radius:12px;border-top-right-radius:12px}
+.env-seal{position:absolute;left:50%;top:48%;translate:-50% -50%;width:54px;height:54px;background:radial-gradient(circle at 30% 30%,#ffd2e6,#ff9ec8);border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 16px rgba(255,90,150,.25)}
+.env-seal::after{content:"💌";font-size:28px}
+.letter{position:absolute;left:8%;right:8%;top:55%;bottom:10%;background:transparent;
+  transition:transform .9s cubic-bezier(.2,.9,.2,1),opacity .4s;transform:translateY(0);opacity:0;pointer-events:none;display:grid;place-items:center}
+.envelope.open .env-flap{transform:rotateX(170deg)}
+.envelope.open .letter{transform:translateY(-58%);opacity:1;pointer-events:auto}
+.letter .sync{margin:0;text-align:center;font-weight:700;background:rgba(255,255,255,.85);
+  padding:10px 14px;border-radius:16px;border:1px solid var(--pink-100);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.hint{text-align:center;font-size:.95rem;opacity:.65;margin-top:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.btn{appearance:none;border:0;padding:12px 16px;border-radius:14px;background:var(--pink-400);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 10px 18px rgba(255,81,152,.25);transition:transform .08s ease,filter .2s;letter-spacing:.2px}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--rose-600);border:2px solid var(--pink-300)}
+
+/* FOTOS (altura fixa) */
+.photos{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(12px,2.8vw,16px);display:grid;gap:12px}
+.photos h3{margin:0;font-family:'Sacramento',cursive;color:var(--rose-600);font-size:clamp(22px,4.5vw,34px)}
+.photo-box{border:2px solid var(--pink-100);border-radius:18px;overflow:hidden;background:#fff;height: clamp(260px, 48vh, 520px)}
+.photo-box img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* RASPE & REVELE */
+.scratch{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(12px,2.8vw,16px);display:grid;gap:12px}
+.scratch h3{margin:0;font-family:'Sacramento',cursive;color:var(--rose-600);font-size:clamp(22px,4.5vw,34px)}
+.scratch-box{position:relative;border:2px solid var(--pink-100);border-radius:18px;overflow:hidden;background:var(--pink-50);
+  height: clamp(260px, 48vh, 520px); display:grid;place-items:center}
+.scratch-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#scratchCanvas{position:absolute;inset:0;display:block}
+
+/* JORNADA + CAPIVARA */
+.love{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(12px,2.8vw,16px);
+  display:grid;place-items:center;align-content:start;gap:14px;min-height:320px}
+.love h3{margin:0 0 8px;font-family:'Sacramento',cursive;color:var(--rose-600);font-size:clamp(22px,4.5vw,34px)}
+.timeline{display:grid;gap:10px;justify-self:stretch}
+.timeline .item{padding:10px 12px;border:1px solid var(--pink-100);border-radius:12px;background:var(--pink-50);line-height:1.25}
+.mascot-wrap{display:grid;place-items:center;margin-top:6px}
+.mascot{cursor:pointer;opacity:.98;user-select:none;transform-origin:center}
+.mascot svg{width:min(360px,60vw);height:auto}
+
+/* Counters (dias juntos / faltam X dias) */
+.counters{display:grid;grid-template-columns:1fr;gap:10px;justify-self:stretch}
+@media (min-width:680px){ .counters{grid-template-columns:1fr 1fr} }
+.counter{
+  display:grid;place-items:center;text-align:center;
+  padding:12px;border:1px solid var(--pink-100);border-radius:14px;background:var(--pink-50);
+  box-shadow:0 4px 10px rgba(0,0,0,.04)
+}
+.counter .big{font-weight:800;font-size:clamp(22px,4vw,30px);color:var(--rose-600);line-height:1}
+.counter .label{font-size:.95rem;opacity:.8;margin-top:4px}
+
+/* corações / lottie */
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.heart{position:absolute;font-size:18px;animation:fall linear forwards;opacity:.9;filter:drop-shadow(0 6px 8px rgba(255,81,152,.25))}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:.85}}
+.sparkle{position:fixed;left:50%;top:8px;transform:translateX(-50%);width:160px;height:120px;pointer-events:none;z-index:11;display:none}
+
+.footer{text-align:center;margin-top:10px;font-size:.9rem;opacity:.7}
+.kbd{font-weight:700;background:var(--pink-100);padding:2px 8px;border-radius:10px}
+.mascot-wrap small{font-size:clamp(18px,2.6vw,24px);font-weight:700;color:var(--rose-600);letter-spacing:.2px;display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hearts" id="hearts"></div>
+  <div class="sparkle" id="sparkle"></div>
+
+  <div class="card">
+    <div class="header" data-aos="fade-down">
+      <h1 class="title">Pra você, meu amor 💖 Minha Carrapatinha 💗💗</h1>
+    </div>
+
+    <div class="grid">
+      <!-- Carta -->
+      <section class="envelope-wrap" data-aos="zoom-in">
+        <div class="envelope" id="envelope" aria-label="Abrir/fechar carta" tabindex="0">
+          <div class="env-body"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal" aria-hidden="true"></div>
+          <div class="letter" id="letter"><p class="sync" id="letterMessage">Clique para abrir 💖</p></div>
+        </div>
+        <div class="hint">Dica: toque na carta para abrir/fechar 💌</div>
+        <div class="toolbar">
+          <button class="btn" id="btnNextPhrase">Próxima frase ✨</button>
+          <button class="btn ghost" id="btnHearts">Chover corações ❤️</button>
+        </div>
+      </section>
+
+      <!-- Fotos -->
+      <section class="photos" data-aos="fade-left">
+        <h3>Nossas fotos 📸</h3>
+        <div class="photo-box"><img id="photoImg" alt="Nossa foto" loading="lazy"/></div>
+        <div class="toolbar"><button class="btn" id="btnNextPhoto">Próxima foto 📷</button></div>
+      </section>
+
+      <!-- Raspe & Revele -->
+      <section class="scratch" data-aos="fade-right">
+        <h3>Raspe &amp; Revele 🎁</h3>
+        <div class="scratch-box">
+          <img id="scratchImg" alt="Surpresa fofa" loading="eager" fetchpriority="high" decoding="async"/>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <div class="toolbar">
+          <button class="btn" id="btnRescratch">Cobrir de novo ✨</button>
+          <button class="btn ghost" id="btnNextScratch">Próxima surpresa 💝</button>
+        </div>
+      </section>
+
+      <!-- Jornada + capivara -->
+      <section class="love" data-aos="fade-left">
+        <h3>Jornada do nosso amor 💞</h3>
+        <div class="timeline" id="timeline"></div>
+
+        <!-- Contadores -->
+        <div class="counters" id="counters"></div>
+
+        <div class="mascot-wrap">
+          <div class="mascot" id="capy" aria-label="Capivarinha fofinha">
+            <svg viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c58f66"/><stop offset="100%" stop-color="#a8744f"/></linearGradient></defs>
+              <ellipse cx="98" cy="92" rx="86" ry="52" fill="url(#fur)"/>
+              <ellipse cx="152" cy="72" rx="38" ry="30" fill="url(#fur)"/>
+              <ellipse cx="168" cy="48" rx="8" ry="6" fill="#8b5e3f"/><ellipse cx="148" cy="50" rx="8" ry="6" fill="#8b5e3f"/>
+              <ellipse cx="174" cy="80" rx="12" ry="10" fill="#8b5e3f"/>
+              <circle cx="150" cy="70" r="5" fill="#1b1020"/><circle cx="151.8" cy="68.7" r="1.8" fill="#fff"/>
+              <ellipse cx="62" cy="132" rx="16" ry="8" fill="#8b5e3f"/><ellipse cx="110" cy="132" rx="16" ry="8" fill="#8b5e3f"/>
+              <text x="26" y="68" style="font:22px 'Segoe UI Emoji'">🩷</text>
+              <text x="44" y="52" style="font:18px 'Segoe UI Emoji'">💗</text>
+              <text x="60" y="66" style="font:16px 'Segoe UI Emoji'">💕</text>
+            </svg>
+          </div>
+          <small>toca na capivarinha Bixa💕</small>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+<script>
+/* ===== CONFIG ===== */
+const MESSAGES = [
+  // as suas:
+  'TE AMO MINHA CARRAPATINHA 💗💗',
+  'Obrigada por existir e fazer meus dias mais leves. 🌸',
+  'A crente mais bonita do universo. 😏❤️',
+  'Te amo daqui até o infinito (e de volta). 💞',
+  'Meu lugar favorito é qualquer um com você. 🥰',
+  'Seu sorriso é meu amanhecer preferido. ☀️',
+  'Se eu pudesse, colocava um abraço nosso em loop. 🔁💕',
+  'Entre todas as certezas, te amar é a mais bonita. 🌷',
+  'Você é o detalhe que transforma um dia normal em uma memória que eu quero guardar pra sempre. 💞',
+  'Quando o mundo fica barulhento, seu abraço é o meu silêncio preferido — onde tudo se acalma. 🤍',
+  'Te conhecer foi sorte, te ter por perto é cuidado, e te amar é a minha decisão mais bonita. ✨',
+  'Você tem um riso que ilumina o que eu nem sabia que estava escuro. É sol em dia nublado. ☀️🌧️',
+  'Se eu pudesse embalar a paz, teria o som da sua voz e o cheiro do seu colo. 🎀',
+  'Nada em mim é mais sincero do que o jeito que meu coração corre ao ouvir o seu nome. 💓',
+  'Eu te escolheria em qualquer vida, em qualquer acaso, em qualquer calendário do destino. 🗓️💘',
+  'O tempo passa mais devagar quando te abraço, como se a vida entendesse que ali é onde eu quero ficar. ⏳💗',
+  'Você é o poema que eu não sabia escrever, mas que o meu coração aprendeu a recitar. 📝💘',
+  'Se amor fosse estrada, eu moraria no retorno só pra te escolher de novo todo dia. 🛣️💗',
+  'Se a saudade aperta, lembro do seu riso e tudo se afrouxa aqui dentro. 🎀😊',
+  'Você é o capítulo que eu nunca quero terminar, então leio devagar e volto as páginas. 📖💗',
+  'Nos seus braços, eu entendo o que é paz sem silêncio e festa sem barulho. 🎈🤍',
+  'Entre todos os planos, o mais bonito ainda é nós dois de mãos dadas, simples assim. 📝🤝',
+  'Você tem o dom de fazer carinho até com as palavras — e isso salva meus dias. ✍️💖',
+  'Teu jeito simples de existir transforma minha pressa em calma e meu medo em esperança. 🌿💫',
+  'Se a vida é um mar, você é a maré que me traz de volta ao melhor de mim. 🌊❤️',
+  'Você é meu acaso favorito que deu certo e virou destino. ✨💖',
+  'Com você, o amor aprende a ser leve, mas não raso; profundo, mas sem doer. 🌸🌊',
+  'Seu abraço tem a medida exata da minha saudade — fica perfeito toda vez. 🤗💗',
+  'Você é a resposta bonita para perguntas que eu nem sabia que tinha. ✨',
+  'Te amar é reconhecer o milagre do simples: o bom-dia com beijo, o boa-noite com cobertinha. 🌅🛏️'
+];
+
+const PHOTOS = [
+  { src: 'assets/foto1.jpg' }, { src: 'assets/foto2.jpg' }, { src: 'assets/foto3.jpg' },
+  { src: 'assets/foto4.jpg' }, { src: 'assets/foto5.jpg' }, { src: 'assets/foto6.jpg' },
+  { src: 'assets/foto7.jpg' }, { src: 'assets/foto8.jpg' }, { src: 'assets/foto9.jpg' },
+  { src: 'assets/foto10.jpg' }, { src: 'assets/foto11.jpg' }, { src: 'assets/foto12.jpg' },
+  { src: 'assets/foto13.jpg' }, { src: 'assets/foto14.jpg' }, { src: 'assets/foto15.jpg' },
+  { src: 'assets/foto16.jpg' }, { src: 'assets/foto17.jpg' }, { src: 'assets/foto18.jpg' }, { src: 'assets/foto119.jpg' }
+];
+
+/* RASPE & REVELE — defina os arquivos (ordem sequencial) */
+let SCRATCHES = [
+  // exemplo — troque pelos seus:
+  // 'assets/raspe/raspe1.jpeg',
+  // 'assets/raspe/raspe2.jpg',
+  // 'assets/raspe/raspe3.jpg'
+];
+const RASPA_DIRS = ['assets/raspe/'];
+const RASPA_PATTERNS = ['raspe'];
+const RASPA_MAX_INDEX = 12;
+
+/* Pincel do scratch */
+const BRUSH_MIN   = 48;   // px mínimo
+const BRUSH_SCALE = 0.10; // % da largura do canvas
+
+/* Datas */
+const LOVE_START = new Date(2025,3,4); // 04/04/2025
+
+/* ===== APP ===== */
+AOS.init({ once:true, duration:700 });
+
+const $ = (q)=>document.querySelector(q);
+const envelope = $('#envelope'), letterMsg = $('#letterMessage');
+const btnNextPhrase = $('#btnNextPhrase'), btnHearts = $('#btnHearts');
+const photoImg = $('#photoImg'), btnNextPhoto = $('#btnNextPhoto');
+const timelineEl = $('#timeline'), sparkleBox = $('#sparkle'), hearts = $('#hearts');
+const capy = $('#capy');
+const counters = $('#counters');
+
+const scratchImg = $('#scratchImg'), scratchCanvas = $('#scratchCanvas');
+const btnRescratch = $('#btnRescratch'), btnNextScratch = $('#btnNextScratch');
+
+let isOpen=false, msgIdx=-1, photoIdx=-1, scratchIdx=-1;
+
+let sparkleAnim = lottie.loadAnimation({
+  container: sparkleBox, renderer: 'svg', loop: false, autoplay: false,
+  path: 'https://lottie.host/1a47a2a1-7c5a-4b1a-9a47-f3a9f0ab9c00/ZK4Q7z0p3V.json'
+});
+
+/* ===== Helpers ===== */
+const EXT_TRY = ['.jpg','.jpeg','.png','.JPG','.JPEG','.PNG'];
+function swapExt(path, newExt){ return path.includes('.') ? path.replace(/\.[^.]+$/, newExt) : (path + newExt); }
+function loadWithFallback(basePath, onOk, onFail){
+  let i = -1;
+  (function tryNext(){
+    i++;
+    const candidate = i < 0 ? basePath : swapExt(basePath, EXT_TRY[i]);
+    const img = new Image();
+    img.onload = ()=>onOk(candidate);
+    img.onerror = ()=>{ if (i < EXT_TRY.length - 1) tryNext(); else onFail(); };
+    img.src = candidate;
+  })();
+}
+function checkImage(url){ return new Promise(res=>{ const i=new Image(); i.onload=()=>res(url); i.onerror=()=>res(null); i.src=url; }); }
+async function tryFirstExisting(urls){ for(const u of urls){ const ok=await checkImage(u); if(ok) return ok; } return null; }
+async function discoverScratchList(){
+  const found = new Set();
+  for(const dir of RASPA_DIRS){
+    for(const base of RASPA_PATTERNS){
+      for(let i=1;i<=RASPA_MAX_INDEX;i++){
+        const urls = EXT_TRY.map(ext=>`${dir}${base}${i}${ext}`);
+        const ok = await tryFirstExisting(urls);
+        if(ok) found.add(ok);
+      }
+    }
+  }
+  return Array.from(found).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
+}
+
+/* ===== Vibração (Ideia 2) ===== */
+const VIBE_TAP = [26, 24];          // carta abrir/fechar
+const VIBE_CELEBRATE = [30, 40, 30]; // capivara (um pouco mais forte)
+function vibrate(pattern){
+  try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){}
+}
+
+/* ===== Carta ===== */
+function toggleEnvelope(){
+  isOpen=!isOpen; envelope.classList.toggle('open', isOpen);
+  vibrate(VIBE_TAP);
+  if(isOpen){
+    if (msgIdx<0) nextPhrase();
+    rainHearts(10);
+    envelope.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+function nextPhrase(){
+  if(!isOpen) toggleEnvelope();
+  msgIdx=(msgIdx+1)%MESSAGES.length;
+  letterMsg.textContent=MESSAGES[msgIdx];
+  sparkleBox.style.display='block';
+  sparkleAnim.goToAndPlay(0,true);
+  setTimeout(()=>{sparkleBox.style.display='none';},900);
+}
+
+/* ===== Fotos ===== */
+function nextPhoto(){
+  photoIdx=(photoIdx+1)%PHOTOS.length;
+  const base = PHOTOS[photoIdx]?.src || '';
+  loadWithFallback(base, ok=>photoImg.src=ok, ()=>{ if(PHOTOS.length>1) nextPhoto(); });
+}
+
+/* ===== Scratch ===== */
+let ctx, isScratching=false, clearedPct=0;
+function sizeScratchCanvas(){
+  const box=scratchCanvas.parentElement.getBoundingClientRect();
+  scratchCanvas.width=Math.floor(box.width); scratchCanvas.height=Math.floor(box.height);
+}
+function coverScratch(){
+  sizeScratchCanvas(); ctx=scratchCanvas.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,scratchCanvas.height);
+  g.addColorStop(0,'#ffd9ea'); g.addColorStop(1,'#ffa3cb');
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle=g; ctx.fillRect(0,0,scratchCanvas.width,scratchCanvas.height);
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  ctx.font='bold 22px Quicksand, sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Raspe para revelar 💘', scratchCanvas.width/2, scratchCanvas.height/2);
+  clearedPct=0;
+}
+function handleScratch(e){
+  if(!isScratching) return;
+  const rect=scratchCanvas.getBoundingClientRect();
+  const x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+  const y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+  const r=Math.max(BRUSH_MIN, rect.width*BRUSH_SCALE);
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+
+  const sample=ctx.getImageData(0,0,rect.width,rect.height).data; let transp=0;
+  for(let i=3;i<sample.length;i+=4){ if(sample[i]===0) transp++; }
+  clearedPct=transp/(sample.length/4);
+  if(clearedPct>0.55){ ctx.clearRect(0,0,rect.width,rect.height); }
+}
+/* Sequencial: 0,1,2,... em loop */
+function nextScratch(direction = 1){
+  if(!SCRATCHES.length){ coverScratch(); return; }
+  scratchIdx = (scratchIdx + direction + SCRATCHES.length) % SCRATCHES.length;
+
+  const url = SCRATCHES[scratchIdx];
+  coverScratch();
+  scratchImg.onload  = () => {};
+  scratchImg.onerror = () => { console.warn('Erro ao carregar', url); nextScratch(direction); };
+  scratchImg.src     = url;
+
+  // pré-carrega a próxima
+  const next = SCRATCHES[(scratchIdx+1)%SCRATCHES.length];
+  const im = new Image(); im.decoding='async'; im.src = next;
+}
+
+/* ===== Corações ===== */
+const HEART_COUNT  = 14;
+const HEART_SPREAD = 90;
+const HEART_DRIFT  = 140;
+const HEART_RISE   = 160;
+
+function rainHearts(qty=22){
+  const vw=Math.max(document.documentElement.clientWidth||0, window.innerWidth||0);
+  const icons=['💗','💕','💖','💞','💓'];
+  for(let i=0;i<qty;i++){
+    const d=document.createElement('div'); d.className='heart';
+    d.textContent=icons[Math.floor(Math.random()*icons.length)];
+    const left=Math.random()*vw, dur=5+Math.random()*5, delay=Math.random()*0.8;
+    d.style.left=left+'px'; d.style.top='-40px'; d.style.animationDuration=dur+'s'; d.style.animationDelay=delay+'s';
+    hearts.appendChild(d); setTimeout(()=>d.remove(), (dur+1)*1000);
+  }
+}
+function burstHeartsAt(x, y, qty = HEART_COUNT, spread = HEART_SPREAD){
+  for (let i = 0; i < qty; i++) {
+    const h = document.createElement('div');
+    h.textContent = '💗';
+    h.style.position = 'fixed';
+
+    const angle = Math.random() * Math.PI * 2;
+    const r = (0.35 + Math.random()) * spread;
+    const startX = x + Math.cos(angle) * r;
+    const startY = y + Math.sin(angle) * r * 0.6;
+
+    h.style.left = startX + 'px';
+    h.style.top  = startY + 'px';
+
+    const fs = 18 + Math.random() * 12;
+    h.style.fontSize = fs + 'px';
+    h.style.opacity = '1';
+    h.style.willChange = 'transform, opacity';
+    h.style.transition = 'transform 1.2s ease-out, opacity 1.2s ease-out';
+
+    document.body.appendChild(h);
+
+    const driftX = (Math.random() * 2 - 1) * HEART_DRIFT;
+    const rise   = HEART_RISE + Math.random() * 100;
+    const rot    = (Math.random() * 60 - 30);
+    const scale  = 0.9 + Math.random() * 0.7;
+
+    requestAnimationFrame(() => {
+      h.style.transform = `translate(${driftX}px, -${rise}px) rotate(${rot}deg) scale(${scale})`;
+      h.style.opacity = '0';
+    });
+
+    setTimeout(() => h.remove(), 1300);
+  }
+}
+
+/* ===== Timeline & Counters (Ideia 3) ===== */
+function formatDate(d){ return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function renderJourney(){
+  timelineEl.innerHTML=`<div class="item"><strong>${formatDate(LOVE_START)}</strong><br/>Nosso dia 1 — começo de tudo 💖</div>`;
+  updateCounters();
+}
+function daysBetween(a,b){
+  const d1=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+  const d2=new Date(b.getFullYear(),b.getMonth(),b.getDate());
+  return Math.round((d2 - d1)/86400000);
+}
+function nextAnniversary(from){
+  const month = LOVE_START.getMonth();
+  const day   = LOVE_START.getDate();
+  let year    = from.getFullYear();
+  let n = new Date(year, month, day);
+  if(n < new Date(from.getFullYear(), from.getMonth(), from.getDate())) n = new Date(++year, month, day);
+  return n;
+}
+function updateCounters(){
+  const now = new Date();
+  const juntosDias = Math.max(0, daysBetween(LOVE_START, now));
+  const prox = nextAnniversary(now);
+  const faltamDias = Math.max(0, daysBetween(now, prox));
+
+  counters.innerHTML = `
+    <div class="counter">
+      <div class="big">${juntosDias} dias</div>
+      <div class="label">que a gente se escolhe 💞</div>
+    </div>
+    <div class="counter">
+      <div class="big">${faltamDias} dias</div>
+      <div class="label">para ${String(LOVE_START.getDate()).padStart(2,'0')}/${String(LOVE_START.getMonth()+1).padStart(2,'0')} (nosso dia) ✨</div>
+    </div>
+  `;
+}
+
+/* ===== Capivara ===== */
+capy.addEventListener('click', ()=>{
+  vibrate(VIBE_CELEBRATE);
+  capy.animate([{transform:'scale(1)'},{transform:'scale(1.12) rotate(-4deg)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});
+  const r=capy.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  confetti({spread:70,ticks:60,gravity:0.8,scalar:1,origin:{x:cx/window.innerWidth,y:cy/window.innerHeight},particleCount:70,colors:['#ff7bb1','#ffa3cb','#ffd9ea','#ffc2dd']});
+  burstHeartsAt(cx,cy,16,110);
+});
+
+/* Eventos */
+envelope.addEventListener('click', toggleEnvelope);
+envelope.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleEnvelope(); }});
+btnNextPhrase.addEventListener('click', nextPhrase);
+btnHearts.addEventListener('click', ()=>rainHearts());
+btnNextPhoto.addEventListener('click', nextPhoto);
+btnRescratch.addEventListener('click', coverScratch);
+btnNextScratch.addEventListener('click', ()=>nextScratch(1));
+// --- BLOQUEAR SCROLL NO CELULAR DURANTE A RASPAGEM ---
+function lockScroll(lock){
+  document.documentElement.style.overscrollBehavior = lock ? 'none' : '';
+  document.body.style.overscrollBehavior = lock ? 'none' : '';
+  document.body.style.touchAction = lock ? 'none' : '';
+  document.body.style.overflow = lock ? 'hidden' : '';
+}
+
+scratchCanvas.addEventListener('mousedown', () => { 
+  isScratching = true; 
+});
+
+scratchCanvas.addEventListener('touchstart', (e) => {
+  isScratching = true;
+  lockScroll(true);        // trava scroll enquanto raspa
+}, { passive: false });
+
+// mouse move normal
+scratchCanvas.addEventListener('mousemove', handleScratch, { passive: true });
+
+// touch move: precisamos do preventDefault
+scratchCanvas.addEventListener('touchmove', (e) => {
+  if (isScratching) e.preventDefault(); // impede a página de rolar
+  handleScratch(e);
+}, { passive: false });
+
+window.addEventListener('mouseup', () => { 
+  isScratching = false; 
+});
+
+const endTouch = () => { 
+  isScratching = false; 
+  lockScroll(false);       // libera o scroll quando parar de raspar
+};
+scratchCanvas.addEventListener('touchend', endTouch, { passive: false });
+scratchCanvas.addEventListener('touchcancel', endTouch, { passive: false });
+window.addEventListener('touchend', endTouch, { passive: false });
+
+
+/* Init */
+renderJourney();
+nextPhoto();
+
+/* Raspe: se a lista estiver vazia, descobre e ordena; caso contrário usa sua ordem */
+(async ()=>{
+  if (SCRATCHES.length === 0) {
+    SCRATCHES = await discoverScratchList();
+  }
+  // pré-carrega
+  if (SCRATCHES.length) {
+    const link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'image'; link.href = SCRATCHES[0];
+    document.head.appendChild(link);
+    for (const u of SCRATCHES) { const im = new Image(); im.decoding='async'; im.src = u; }
+  }
+  scratchIdx = -1;
+  nextScratch(); // carrega o primeiro com overlay já desenhado
+})();
+
+window.addEventListener('resize', coverScratch);
+
+/* Atualiza contadores à meia-noite (se a página ficar aberta) */
+(function scheduleMidnightUpdate(){
+  const now=new Date(); const midnight=new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0,0,0);
+  const ms = midnight - now;
+  setTimeout(()=>{ updateCounters(); scheduleMidnightUpdate(); }, ms);
+})();
+</script>
+</body>
+</html>
